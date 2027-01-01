@@ -41,13 +41,13 @@ public class SpotDifferenceStartup : MonoBehaviour
         while (movers[0].transform.localScale != Vector3.one)
         {
             yield return null;
-            movers[0].transform.localScale += Vector3.one * Mathf.Min(Time.deltaTime, 1 - movers[0].transform.localScale.x) ; //Take one second to scale up
+            movers[0].transform.localScale += Vector3.one * Mathf.Min(Time.deltaTime * 2, 1 - movers[0].transform.localScale.x) ; //Take one second to scale up
         }
 
         //Move panels to middle and make the break appear
         while (movers[1].transform.localPosition != finalPos[0])
         {
-            Vector3 newLeftPos = Vector3.MoveTowards(movers[1].transform.localPosition, finalPos[0], 250f * Time.deltaTime * speedUp);
+            Vector3 newLeftPos = Vector3.MoveTowards(movers[1].transform.localPosition, finalPos[0], 250f * Time.deltaTime * 2 * speedUp);
 
             movers[1].transform.localPosition = newLeftPos;
             //Adjustment for right panel
@@ -64,7 +64,7 @@ public class SpotDifferenceStartup : MonoBehaviour
             movers[3].transform.localScale += Vector3.one * Mathf.Min(Time.deltaTime * 2 * speedUp, 1 - movers[3].transform.localScale.x); //Take 0.5s * game speed
         }
 
-        //Start text
+        //"GO!" text
         movers[4].enabled = true;
         while (movers[4].transform.localScale != Vector3.one)
         {
